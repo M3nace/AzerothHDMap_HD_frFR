@@ -16,7 +16,7 @@ The game's own French map art (zone names such as *Hurlevent*, *Comté-de-l'Or*,
 
 ## Rebuild it yourself
 
-1. Extract the French maps from your client with WoW Forever Map Extractor:
+1. Extract the French maps from your client with [WoW Forever Map Extractor](https://github.com/M3nace/WoWForeverMapExtractor):
    `WoWMapExtract -g "C:\...\World of Warcraft" -l frFR -o maps`
 2. Copy each `maps\<uiMapID>\layer1_full.png` to `upscale_in\<uiMapID>.png` and upscale:
    `realesrgan-ncnn-vulkan -i upscale_in -o upscale_out -n realesrgan-x4plus -f png`
