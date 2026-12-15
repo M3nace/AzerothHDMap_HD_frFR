@@ -62,12 +62,28 @@ def write_blp(path, img):
             f.write(m)
 
 
+def slice_map(path, t, out, prefix):
+    """Cut a map into t x t tiles, numbered left to right, top to bottom, from 1."""
+    img = Image.open(path).convert("RGB")
+    cols, rows = -(-img.width // t), -(-img.height // t)
+    n = 0
+    for r in range(rows):
+        for c in range(cols):
+            n += 1
+            tile = Image.new("RGB", (t, t))
+            tile.paste(img.crop((c * t, r * t, min((c + 1) * t, img.width), min((r + 1) * t, img.height))), (0, 0))
+            write_blp(os.path.join(out, f"{prefix}{n}.blp"), tile)
+    return n, cols, rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("upscaled")
     ap.add_argument("--addon", default=os.path.join(os.path.dirname(__file__), "..", "AzerothHDMap_HD_frFR"))
     ap.add_argument("--tile", type=int, default=1024)
     ap.add_argument("--only", help="comma-separated uiMapIDs")
+    ap.add_argument("--unexplored", help="folder of upscaled unexplored maps (<uiMapID>.png, from layer1_base.png): "
+                    "written as <uiMapID>_1_u<n>.blp, for the core's 'hide unexplored areas' fog")
     a = ap.parse_args()
 
     out = os.path.join(a.addon, "Packs", STYLE)
@@ -79,16 +95,11 @@ def main():
         map_id = os.path.splitext(f)[0]
         if not map_id.isdigit() or (only and map_id not in only):
             continue
-        img = Image.open(os.path.join(a.upscaled, f)).convert("RGB")
-        t = a.tile
-        cols, rows = -(-img.width // t), -(-img.height // t)
-        n = 0
-        for r in range(rows):
-            for c in range(cols):
-                n += 1
-                tile = Image.new("RGB", (t, t))
-                tile.paste(img.crop((c * t, r * t, min((c + 1) * t, img.width), min((r + 1) * t, img.height))), (0, 0))
-                write_blp(os.path.join(out, f"{map_id}_1_{n}.blp"), tile)
+        n, cols, rows = slice_map(os.path.join(a.upscaled, f), a.tile, out, f"{map_id}_1_")
+        if a.unexplored:
+            u = os.path.join(a.unexplored, f)
+            if not os.path.exists(u) or slice_map(u, a.tile, out, f"{map_id}_1_u")[0] != n:
+                sys.exit(f"{map_id}: unexplored map missing or a different size")
         manifest[int(map_id)] = n
         print(f"{map_id}: {cols}x{rows} = {n} tiles", flush=True)
 
@@ -109,8 +120,15 @@ def main():
         "-- (Options > Map language). With an older core it shows up as its own style, \"HD FR\".",
         "AHD_LANG = AHD_LANG or {}",
         f'AHD_LANG["{STYLE}"] = {{ base = "hd", locale = "frFR", label = "Français" }}',
-        "",
     ]
+    if a.unexplored:
+        lines += [
+            "-- Unexplored art (<uiMapID>_1_u<n>): lets a core with the 'hide unexplored areas' fog",
+            "-- draw undiscovered sub-zones the game's way (nothing there) instead of greyed out.",
+            "AHD_UNEXPLORED = AHD_UNEXPLORED or {}",
+            f'AHD_UNEXPLORED["{STYLE}"] = true',
+        ]
+    lines += [""]
     with open(os.path.join(a.addon, "Manifest.lua"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines))
     print(f"{len(manifest)} maps written to {out}")

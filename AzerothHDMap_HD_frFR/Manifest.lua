@@ -66,3 +66,7 @@ AHD_PACK_ROOT["HD_FR"] = "Interface\\AddOns\\AzerothHDMap_HD_frFR\\Packs\\"
 -- (Options > Map language). With an older core it shows up as its own style, "HD FR".
 AHD_LANG = AHD_LANG or {}
 AHD_LANG["HD_FR"] = { base = "hd", locale = "frFR", label = "Français" }
+-- Unexplored art (<uiMapID>_1_u<n>): lets a core with the 'hide unexplored areas' fog
+-- draw undiscovered sub-zones the game's way (nothing there) instead of greyed out.
+AHD_UNEXPLORED = AHD_UNEXPLORED or {}
+AHD_UNEXPLORED["HD_FR"] = true
