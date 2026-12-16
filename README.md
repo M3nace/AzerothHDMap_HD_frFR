@@ -4,15 +4,15 @@ French HD world maps for **[Azeroth HD Map](https://www.curseforge.com/wow/addon
 
 The game's own French map art (zone names such as *Hurlevent*, *Comté-de-l'Or*, *Les Tarides*), every explorable sub-zone included, upscaled 4x with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (`realesrgan-x4plus`), the same way the English *HD style* pack is made.
 
-55 maps, each in two versions (fully explored, and unexplored for the fog of war): every zone and capital of Kalimdor and the Eastern Kingdoms, the three battlegrounds, and WoW: Forever's Mount Hyjal, Zephras Isle, Riverglades, Shen'dralas and Darkspear Islands.
+58 maps, each in two versions (fully explored, and unexplored for the fog of war): the Azeroth world map, Kalimdor and the Eastern Kingdoms, every zone and capital, the three battlegrounds, and WoW: Forever's Mount Hyjal, Zephras Isle, Riverglades, Shen'dralas and Darkspear Islands.
 
 ## Install
 
 1. Install **Azeroth HD Map** (core). The English **HD style** pack is recommended too: other styles fall back to it.
 2. Copy the `AzerothHDMap_HD_frFR` folder into `World of Warcraft\_forever_\Interface\AddOns\`.
 3. In game:
-   - with a core that has the *Map language* option: `/ahd` → *Map language* → *Auto* (follows your client) or *Français*, or type `/ahd lang frFR`;
-   - with the current core: the map's *Style* button now has **HD FR**, or type `/ahd style HD_FR`. On a French client it is selected for you the first time.
+   - with a core that has the *Map language* option ([this pull request](https://github.com/M3nace/azeroth-hd-map/tree/map-language) to [Azeroth HD Map](https://github.com/k3nch4n-wow/azeroth-hd-map)): `/ahd` → *Map language* → *Auto* (follows your client) or *Français*, or `/ahd lang frFR`. With the fog of war on and the *Hidden* fog style (`/ahd fog hidden`), unexplored areas use this pack's HD unexplored art;
+   - with Azeroth HD Map 0.7.1 or older: the map's *Style* button has **HD FR**, or type `/ahd style HD_FR`. On a French client it is selected for you the first time.
 
 ## Rebuild it yourself
 
@@ -27,7 +27,7 @@ The same steps work for any client language: change `-l` and the `STYLE`/`locale
 
 ## Credits
 
-- **Azeroth HD Map** and its HD/Fantasy styles are by **k3nch4n**. This pack only adds French art in the format their add-on reads; it contains none of their code or images.
+- **Azeroth HD Map** and its HD/Fantasy styles are by **k3nch4n**. This pack only adds French art in the format their add-on reads; it contains none of their code or images. The core add-on is open source (MIT): <https://github.com/k3nch4n-wow/azeroth-hd-map>.
 - Map art © Blizzard Entertainment, from the World of Warcraft client. Not affiliated with or endorsed by Blizzard.
 - Upscaling: [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) by Xintao Wang et al. (BSD-3-Clause).
 - Scripts in `tools/` and `Language.lua`: MIT, see `LICENSE`.
