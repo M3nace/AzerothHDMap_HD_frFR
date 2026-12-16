@@ -79,7 +79,7 @@ def slice_map(path, t, out, prefix):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("upscaled")
-    ap.add_argument("--addon", default=os.path.join(os.path.dirname(__file__), "..", "AzerothHDMap_HD_frFR"))
+    ap.add_argument("--addon", default=os.path.join(os.path.dirname(__file__), ".."))
     ap.add_argument("--tile", type=int, default=1024)
     ap.add_argument("--only", help="comma-separated uiMapIDs")
     ap.add_argument("--unexplored", help="folder of upscaled unexplored maps (<uiMapID>.png, from layer1_base.png): "

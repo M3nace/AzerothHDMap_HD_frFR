@@ -1,0 +1,7 @@
+package-as: AzerothHDMap_HD_frFR
+
+ignore:
+    - tools
+    - screenshots
+    - icon.png
+    - README.md

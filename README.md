@@ -11,10 +11,14 @@ The game's own French map art (zone names such as *Hurlevent*, *Comté-de-l'Or*,
 ## Install
 
 1. Install **Azeroth HD Map** (core). The English **HD style** pack is recommended too: other styles fall back to it.
-2. Copy the `AzerothHDMap_HD_frFR` folder into `World of Warcraft\_forever_\Interface\AddOns\`.
+2. Install this pack from CurseForge, or copy the `AzerothHDMap_HD_frFR` folder of a release zip into `World of Warcraft\_forever_\Interface\AddOns\`.
 3. In game:
    - with a core that has the *Map language* option ([this pull request](https://github.com/M3nace/azeroth-hd-map/tree/map-language) to [Azeroth HD Map](https://github.com/k3nch4n-wow/azeroth-hd-map)): `/ahd` → *Map language* → *Auto* (follows your client) or *Français*, or `/ahd lang frFR`. With the fog of war on and the *Hidden* fog style (`/ahd fog hidden`), unexplored areas use this pack's HD unexplored art;
    - with Azeroth HD Map 0.7.1 or older: the map's *Style* button has **HD FR**, or type `/ahd style HD_FR`. On a French client it is selected for you the first time.
+
+## Releases
+
+CurseForge builds the add-on from this repository: push a tag (`0.4.0`, `0.4.0-beta1`, `0.4.0-alpha1`) and CurseForge packages it as a release, beta or alpha. `.pkgmeta` leaves out `tools`, `screenshots`, `icon.png` and this README, and the `.toc` version comes from the tag.
 
 ## Rebuild it yourself
 
