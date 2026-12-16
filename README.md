@@ -1,3 +1,5 @@
+<img src="icon.png" width="160" align="right" alt="Azeroth HD Map – HD Français">
+
 # Azeroth HD Map – HD style (Français)
 
 French HD world maps for **[Azeroth HD Map](https://www.curseforge.com/wow/addons/azeroth-hd-map-core)** on World of Warcraft: Forever.

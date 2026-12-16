@@ -3,6 +3,7 @@
 ## Title-frFR: Azeroth HD Map - Style HD (Français)
 ## Notes: French HD maps for Azeroth HD Map: the game's French map art, upscaled 4x with Real-ESRGAN. Requires Azeroth HD Map.
 ## Notes-frFR: Cartes HD en français pour Azeroth HD Map : les cartes françaises du jeu, agrandies 4x avec Real-ESRGAN. Nécessite Azeroth HD Map.
+## IconTexture: Interface\AddOns\AzerothHDMap_HD_frFR\Media\icon
 ## Author: M3nace
 ## Version: 0.3.0
 ## Dependencies: AzerothHDMap
