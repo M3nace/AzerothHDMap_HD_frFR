@@ -18,7 +18,7 @@ The game's own French map art (zone names such as *Hurlevent*, *Comté-de-l'Or*,
 
 ## Releases
 
-CurseForge builds the add-on from this repository: push a tag (`0.4.0`, `0.4.0-beta1`, `0.4.0-alpha1`) and CurseForge packages it as a release, beta or alpha. `.pkgmeta` leaves out `tools`, `screenshots`, `icon.png` and this README, and the `.toc` version comes from the tag.
+Push a tag (`0.4.0`, `0.4.0-beta1`, `0.4.0-alpha1`) and the *Release* GitHub Action builds `AzerothHDMap_HD_frFR-<tag>.zip`, then publishes it to GitHub Releases and CurseForge (release, beta or alpha), with [CHANGELOG.md](CHANGELOG.md) as the changelog. Add the new version to CHANGELOG.md before tagging. The action needs a `CF_API_KEY` secret (a CurseForge API token) and a `CF_PROJECT_ID` variable in the repository settings. `.pkgmeta` leaves out `tools`, `screenshots`, `icon.png` and this README, and the `.toc` version comes from the tag.
 
 ## Rebuild it yourself
 
