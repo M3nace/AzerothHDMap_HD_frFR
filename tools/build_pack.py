@@ -62,8 +62,9 @@ def write_blp(path, img):
             f.write(m)
 
 
-def slice_map(path, t, out, prefix):
-    """Cut a map into t x t tiles, numbered left to right, top to bottom, from 1."""
+def slice_map(path, t, out, prefix, size=None):
+    """Cut a map into t x t tiles, numbered left to right, top to bottom, from 1.
+    Each tile is saved at size x size (default t): the game stretches it to the tile."""
     img = Image.open(path).convert("RGB")
     cols, rows = -(-img.width // t), -(-img.height // t)
     n = 0
@@ -72,6 +73,8 @@ def slice_map(path, t, out, prefix):
             n += 1
             tile = Image.new("RGB", (t, t))
             tile.paste(img.crop((c * t, r * t, min((c + 1) * t, img.width), min((r + 1) * t, img.height))), (0, 0))
+            if size and size != t:
+                tile = tile.resize((size, size), Image.LANCZOS)
             write_blp(os.path.join(out, f"{prefix}{n}.blp"), tile)
     return n, cols, rows
 
@@ -84,6 +87,9 @@ def main():
     ap.add_argument("--only", help="comma-separated uiMapIDs")
     ap.add_argument("--unexplored", help="folder of upscaled unexplored maps (<uiMapID>.png, from layer1_base.png): "
                     "written as <uiMapID>_1_u<n>.blp, for the core's 'hide unexplored areas' fog")
+    ap.add_argument("--unexplored-size", type=int, default=512,
+                    help="pixel size of the unexplored tiles (default 512, half of --tile, to keep the zip "
+                    "under CurseForge's upload limit)")
     a = ap.parse_args()
 
     out = os.path.join(a.addon, "Packs", STYLE)
@@ -98,7 +104,7 @@ def main():
         n, cols, rows = slice_map(os.path.join(a.upscaled, f), a.tile, out, f"{map_id}_1_")
         if a.unexplored:
             u = os.path.join(a.unexplored, f)
-            if not os.path.exists(u) or slice_map(u, a.tile, out, f"{map_id}_1_u")[0] != n:
+            if not os.path.exists(u) or slice_map(u, a.tile, out, f"{map_id}_1_u", a.unexplored_size)[0] != n:
                 sys.exit(f"{map_id}: unexplored map missing or a different size")
         manifest[int(map_id)] = n
         print(f"{map_id}: {cols}x{rows} = {n} tiles", flush=True)

@@ -4,6 +4,7 @@
 
 - Releases are now built and published automatically (GitHub and CurseForge).
 - The AddOns list shows Azeroth HD Map's icon for this pack.
+- Unexplored map art is now 2x the original resolution instead of 4x (explored maps stay 4x), so the download fits CurseForge's upload limit: about 380 MB instead of 590 MB.
 
 ## 0.3.0
 

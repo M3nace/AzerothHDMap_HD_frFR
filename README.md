@@ -6,7 +6,7 @@ French HD world maps for **[Azeroth HD Map](https://www.curseforge.com/wow/addon
 
 The game's own French map art (zone names such as *Hurlevent*, *Comté-de-l'Or*, *Les Tarides*), every explorable sub-zone included, upscaled 4x with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (`realesrgan-x4plus`), the same way the English *HD style* pack is made.
 
-58 maps, each in two versions (fully explored, and unexplored for the fog of war): the Azeroth world map, Kalimdor and the Eastern Kingdoms, every zone and capital, the three battlegrounds, and WoW: Forever's Mount Hyjal, Zephras Isle, Riverglades, Shen'dralas and Darkspear Islands.
+58 maps, each in two versions: fully explored (4x), and unexplored for the fog of war (2x, to keep the download under CurseForge's upload limit): the Azeroth world map, Kalimdor and the Eastern Kingdoms, every zone and capital, the three battlegrounds, and WoW: Forever's Mount Hyjal, Zephras Isle, Riverglades, Shen'dralas and Darkspear Islands.
 
 ## Install
 
